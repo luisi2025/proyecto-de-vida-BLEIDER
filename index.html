@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Vida - Bleider José Acuña Lerma</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2c5282;
+            --light-blue: #4299e1;
+            --accent-orange: #ed8936;
+            --accent-gold: #d69e2e;
+            --gray-light: #f7fafc;
+            --gray-medium: #e2e8f0;
+            --gray-dark: #4a5568;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            
+            /* Colores para cada sección */
+            --raices-color: #2d5016; /* Verde tierra */
+            --tronco-color: #8b4513; /* Marrón */
+            --ramas-color: #228b22; /* Verde bosque */
+            --hojas-color: #32cd32; /* Verde lima */
+            --frutos-color: #ff8c00; /* Naranja oscuro */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--gray-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(26, 54, 93, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.5s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(26, 54, 93, 0.98);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            color: var(--accent-gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            margin: 0 0.5rem;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.4s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .header .student-name {
+            font-size: 24px;
+            font-weight: 500;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            display: inline-block;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .tree-interactive-container {
+            margin: 40px auto;
+            position: relative;
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .tree-image-wrapper {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .tree-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: all 0.5s ease;
+            border: 5px solid white;
+            animation: treeGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes treeGlow {
+            from { box-shadow: 0 10px 40px rgba(0,0,0,0.15), 0 0 20px rgba(66, 153, 225, 0.3); }
+            to { box-shadow: 0 15px 50px rgba(0,0,0,0.2), 0 0 30px rgba(66, 153, 225, 0.5); }
+        }
+
+        .tree-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2), 0 0 40px rgba(66, 153, 225, 0.6);
+        }
+
+        /* Botones interactivos del árbol */
+        .tree-button {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 15;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            animation: buttonPulse 3s infinite alternate;
+        }
+
+        @keyframes buttonPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .tree-button:hover {
+            transform: scale(1.15) !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation-play-state: paused;
+        }
+
+        .tree-button.active {
+            transform: scale(1.15) !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation-play-state: paused;
+        }
+
+        .tree-button i {
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .tree-button:hover i {
+            transform: rotate(15deg);
+        }
+
+        /* Botón Raíces - Posicionado según el diagrama */
+        .raices-button {
+            bottom: 5%;
+            left: 50%;
+            color: var(--raices-color);
+            border-color: var(--raices-color);
+            animation-delay: 0.2s;
+        }
+
+        .raices-button:hover, .raices-button.active {
+            background: var(--raices-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.4);
+        }
+
+        /* Botón Tronco - Posicionado según el diagrama */
+        .tronco-button {
+            bottom: 40%;
+            left: 50%;
+            color: var(--tronco-color);
+            border-color: var(--tronco-color);
+            animation-delay: 0.4s;
+        }
+
+        .tronco-button:hover, .tronco-button.active {
+            background: var(--tronco-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+        }
+
+        /* Botón Ramas - Posicionado según el diagrama */
+        .ramas-button {
+            top: 35%;
+            left: 30%;
+            color: var(--ramas-color);
+            border-color: var(--ramas-color);
+            animation-delay: 0.6s;
+        }
+
+        .ramas-button:hover, .ramas-button.active {
+            background: var(--ramas-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(34, 139, 34, 0.4);
+        }
+
+        /* Botón Hojas - Posicionado donde estaba frutos */
+        .hojas-button {
+            top: 5%;
+            left: 50%;
+            color: var(--hojas-color);
+            border-color: var(--hojas-color);
+            animation-delay: 0.8s;
+        }
+
+        .hojas-button:hover, .hojas-button.active {
+            background: var(--hojas-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(50, 205, 50, 0.4);
+        }
+
+        /* Botón Frutos - Posicionado donde estaba hojas */
+        .frutos-button {
+            top: 15%;
+            left: 50%;
+            color: var(--frutos-color);
+            border-color: var(--frutos-color);
+            animation-delay: 1s;
+        }
+
+        .frutos-button:hover, .frutos-button.active {
+            background: var(--frutos-color);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4);
+        }
+
+        .tree-caption {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 16px;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .section-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .section-card:hover .section-icon {
+            transform: rotate(15deg) scale(1.2);
+        }
+
+        .section-icon i {
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .section-card:hover .section-icon i {
+            transform: rotate(15deg);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .section-card:hover .section-title {
+            transform: translateX(5px);
+        }
+
+        .section-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        .section-content li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .section-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .section-content li:hover {
+            transform: translateX(5px);
+        }
+
+        .section-content li:hover::before {
+            transform: scale(1.5);
+        }
+
+        .subsection {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--gray-light);
+            border-radius: 12px;
+            border-left: 4px solid;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subsection::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+            z-index: 1;
+        }
+
+        .subsection:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .subsection:hover::before {
+            width: 100%;
+        }
+
+        .subsection h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subsection h4 i {
+            margin-right: 10px;
+            transition: transform 0.5s ease;
+        }
+
+        .subsection:hover h4 i {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        /* RAÍCES Section - Verde tierra */
+        .raices-section::before {
+            background: linear-gradient(90deg, var(--raices-color), #4a7c2e);
+        }
+
+        .raices-section .section-icon {
+            background: linear-gradient(135deg, var(--raices-color), #4a7c2e);
+        }
+
+        .raices-section .section-title {
+            color: var(--raices-color);
+        }
+
+        .raices-section .section-content li::before {
+            background-color: var(--raices-color);
+        }
+
+        .raices-section .section-content li:hover::before {
+            background-color: #4a7c2e;
+        }
+
+        .raices-section .subsection {
+            border-left-color: var(--raices-color);
+        }
+
+        .raices-section .subsection h4 {
+            color: var(--raices-color);
+        }
+
+        .raices-section .subsection h4 i {
+            color: var(--raices-color);
+        }
+
+        /* TRONCO Section - Marrón */
+        .tronco-section::before {
+            background: linear-gradient(90deg, var(--tronco-color), #a0522d);
+        }
+
+        .tronco-section .section-icon {
+            background: linear-gradient(135deg, var(--tronco-color), #a0522d);
+        }
+
+        .tronco-section .section-title {
+            color: var(--tronco-color);
+        }
+
+        .tronco-section .section-content li::before {
+            background-color: var(--tronco-color);
+        }
+
+        .tronco-section .section-content li:hover::before {
+            background-color: #a0522d;
+        }
+
+        .tronco-section .subsection {
+            border-left-color: var(--tronco-color);
+        }
+
+        .tronco-section .subsection h4 {
+            color: var(--tronco-color);
+        }
+
+        .tronco-section .subsection h4 i {
+            color: var(--tronco-color);
+        }
+
+        /* RAMAS Section - Verde bosque */
+        .ramas-section::before {
+            background: linear-gradient(90deg, var(--ramas-color), #2e8b57);
+        }
+
+        .ramas-section .section-icon {
+            background: linear-gradient(135deg, var(--ramas-color), #2e8b57);
+        }
+
+        .ramas-section .section-title {
+            color: var(--ramas-color);
+        }
+
+        .ramas-section .section-content li::before {
+            background-color: var(--ramas-color);
+        }
+
+        .ramas-section .section-content li:hover::before {
+            background-color: #2e8b57;
+        }
+
+        .ramas-section .subsection {
+            border-left-color: var(--ramas-color);
+        }
+
+        .ramas-section .subsection h4 {
+            color: var(--ramas-color);
+        }
+
+        .ramas-section .subsection h4 i {
+            color: var(--ramas-color);
+        }
+
+        /* HOJAS Section - Verde lima */
+        .hojas-section::before {
+            background: linear-gradient(90deg, var(--hojas-color), #3cb371);
+        }
+
+        .hojas-section .section-icon {
+            background: linear-gradient(135deg, var(--hojas-color), #3cb371);
+        }
+
+        .hojas-section .section-title {
+            color: var(--hojas-color);
+        }
+
+        .hojas-section .section-content li::before {
+            background-color: var(--hojas-color);
+        }
+
+        .hojas-section .section-content li:hover::before {
+            background-color: #3cb371;
+        }
+
+        .hojas-section .subsection {
+            border-left-color: var(--hojas-color);
+        }
+
+        .hojas-section .subsection h4 {
+            color: var(--hojas-color);
+        }
+
+        .hojas-section .subsection h4 i {
+            color: var(--hojas-color);
+        }
+
+        /* FRUTOS Section - Naranja oscuro */
+        .frutos-section::before {
+            background: linear-gradient(90deg, var(--frutos-color), #ffa500);
+        }
+
+        .frutos-section .section-icon {
+            background: linear-gradient(135deg, var(--frutos-color), #ffa500);
+        }
+
+        .frutos-section .section-title {
+            color: var(--frutos-color);
+        }
+
+        .frutos-section .section-content li::before {
+            background-color: var(--frutos-color);
+        }
+
+        .frutos-section .section-content li:hover::before {
+            background-color: #ffa500;
+        }
+
+        .frutos-section .subsection {
+            border-left-color: var(--frutos-color);
+        }
+
+        .frutos-section .subsection h4 {
+            color: var(--frutos-color);
+        }
+
+        .frutos-section .subsection h4 i {
+            color: var(--frutos-color);
+        }
+
+        /* Final Reflection */
+        .reflection-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reflection-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M0,100 L100,0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        .reflection-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reflection-content h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .reflection-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .reflection-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .popup-overlay.active .popup-container {
+            transform: translateY(0) scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background-color: var(--gray-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: none;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .popup-close:hover {
+            background-color: var(--gray-medium);
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .popup-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popup-content {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            animation: fadeIn 0.7s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-content p {
+            margin-bottom: 20px;
+        }
+
+        .popup-content h4 {
+            font-size: 18px;
+            margin: 25px 0 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .popup-content h4:hover {
+            transform: translateX(5px);
+        }
+
+        .popup-content h4 i {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .popup-content h4:hover i {
+            transform: rotate(15deg);
+        }
+
+        .popup-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .popup-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+
+        .popup-content li:hover {
+            transform: translateX(5px);
+        }
+
+        .popup-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .popup-content li:hover::before {
+            transform: scale(1.5);
+        }
+
+        /* Estilos específicos para cada popup */
+        .popup-raices .popup-title {
+            color: var(--raices-color);
+        }
+
+        .popup-raices .popup-content li::before {
+            background-color: var(--raices-color);
+        }
+
+        .popup-tronco .popup-title {
+            color: var(--tronco-color);
+        }
+
+        .popup-tronco .popup-content li::before {
+            background-color: var(--tronco-color);
+        }
+
+        .popup-ramas .popup-title {
+            color: var(--ramas-color);
+        }
+
+        .popup-ramas .popup-content li::before {
+            background-color: var(--ramas-color);
+        }
+
+        .popup-hojas .popup-title {
+            color: var(--hojas-color);
+        }
+
+        .popup-hojas .popup-content li::before {
+            background-color: var(--hojas-color);
+        }
+
+        .popup-frutos .popup-title {
+            color: var(--frutos-color);
+        }
+
+        .popup-frutos .popup-content li::before {
+            background-color: var(--frutos-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                margin-top: 70px;
+                padding: 80px 0 60px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .header .subtitle {
+                font-size: 18px;
+            }
+
+            .header .student-name {
+                font-size: 18px;
+                padding: 8px 16px;
+            }
+
+            .section-card {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .section-content {
+                font-size: 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .tree-interactive-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tree-image-wrapper {
+                max-width: 100%;
+                animation: float 8s ease-in-out infinite;
+            }
+
+            .tree-button {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .tree-button i {
+                font-size: 14px;
+            }
+
+            /* Reposicionar botones para móviles */
+            .raices-button {
+                bottom: 5%;
+                left: 45%;
+            }
+
+            .tronco-button {
+                bottom: 40%;
+                left: 45%;
+            }
+
+            .ramas-button {
+                top: 35%;
+                left: 25%;
+            }
+
+            .hojas-button {
+                top: 5%;
+                left: 45%;
+            }
+
+            .frutos-button {
+                top: 15%;
+                left: 45%;
+            }
+
+            /* Popup responsive */
+            .popup-container {
+                width: 95%;
+                padding: 20px;
+                max-height: 90vh;
+            }
+
+            .popup-title {
+                font-size: 20px;
+                padding-right: 40px;
+            }
+
+            .popup-close {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tree"></i>
+                Mi Proyecto de Vida
+            </a>
+            <button class="navbar-toggler" type="button" id="nav-toggle" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intro">Introducción</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#raices">Raíces</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tronco">Tronco</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ramas">Ramas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hojas">Hojas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#frutos">Frutos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reflexion">Reflexión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="animate__animated animate__fadeInDown">MI PROYECTO DE VIDA</h1>
+            <p class="subtitle animate__animated animate__fadeInUp animate__delay-1s">Mi Árbol de la Vida: Raíces, Crecimiento y Legado</p>
+            <div class="student-name animate__animated animate__fadeIn animate__delay-2s">
+                <i class="fas fa-user-graduate"></i> BLEIDER JOSE ACUÑA LERMA
+            </div>
+        </div>
+    </header>
+
+   <!-- Introduction -->
+    <section class="intro-section" id="intro">
+        <div class="container">
+            <div class="intro-content" data-aos="fade-up" data-aos-duration="1000">
+                <p>Mi proyecto de vida es el plan que guía mi crecimiento personal y profesional, como estudiante de ingeniería de software, busco formarme con valores, disciplina y fe en Dios para crear una empresa tecnológica que contribuya al desarrollo de mi comunidad y me permita construir un futuro estable y exitoso para mí y mi familia.</p>
+                
+                <div class="tree-interactive-container" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="tree-image-wrapper">
+                        <img src="https://z-cdn-media.chatglm.cn/files/909f388e-42b8-4f8d-a844-e27cdf147ee8_Arbol.png?auth_key=1792596430-28dee5bdd2f34c0f9de7c25e6533a330-0-875c6cf2c09dfadf22bb1a7779e204f6" alt="Árbol de la vida" class="tree-image">
+                        
+                        <!-- Botones interactivos posicionados según el diagrama -->
+                        <button class="tree-button raices-button" data-part="raices">
+                            <i class="fas fa-seedling"></i> Raíces
+                        </button>
+                        
+                        <button class="tree-button tronco-button" data-part="tronco">
+                            <i class="fas fa-tree"></i> Tronco
+                        </button>
+                        
+                        <button class="tree-button ramas-button" data-part="ramas">
+                            <i class="fas fa-code-branch"></i> Ramas
+                        </button>
+                        
+                        <button class="tree-button hojas-button" data-part="hojas">
+                            <i class="fas fa-leaf"></i> Hojas
+                        </button>
+                        
+                        <button class="tree-button frutos-button" data-part="frutos">
+                            <i class="fas fa-apple-alt"></i> Frutos
+                        </button>
+                    </div>
+                </div>
+                
+                <p class="tree-caption">"Así como el árbol crece fuerte con raíces profundas, mi vida se construye sobre valores sólidos"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- RAÍCES Section --> 
+        <section class="section-card raices-section" id="raices" data-aos="fade-up" data-aos-duration="800">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h2 class="section-title">RAÍCES: Los Fundamentos</h2>
+            </div>
+            <div class="section-content">
+                <p>Mi vida se fundamenta en los valores inculcados por mis padres. El respeto, la honestidad y la fe en Dios. Estos principios guían mis decisiones personales y profesionales, recordándome que la integridad y el compromiso son esenciales para alcanzar el éxito en cualquier circunstancia.</p>
+            </div>
+        </section>
+
+        <!-- TRONCO Section -->
+        <section class="section-card tronco-section" id="tronco" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <h2 class="section-title">TRONCO: La Estructura de mi Vida</h2>
+            </div>
+            <div class="section-content">
+                <p>Mi propósito es desarrollarme integralmente como persona y profesional, avanzando en mi formación en ingeniería de software para contribuir a la innovación tecnológica. Aspiro a brindar a mi familia una vida basada en valores, educación y bienestar, y a enseñar a mi hijo que con disciplina, fe y perseverancia, cualquier meta es alcanzable.</p>
+            </div>
+        </section>
+
+        <!-- RAMAS Section -->
+        <section class="section-card ramas-section" id="ramas" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h2 class="section-title">RAMAS: Las Áreas de Desarrollo</h2>
+            </div>
+            <div class="section-content">
+                <p>En el corto plazo, deseo culminar exitosamente mis estudios universitarios y poder realizar una especialización en desarrollo de software o ciberseguridad. Mi objetivo es crear mi propia empresa de programación y soluciones tecnológicas, generando empleo y aportando al crecimiento de mi comunidad. También busco mantener un equilibrio entre mi desarrollo profesional y mi bienestar físico, emocional y espiritual.</p>
+            </div>
+        </section>
+
+        <!-- HOJAS Section -->
+        <section class="section-card hojas-section" id="hojas" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h2 class="section-title">HOJAS: Logros y Resultados</h2>
+            </div>
+            <div class="section-content">
+                <p>A largo plazo, quiero continuar mi formación académica mediante un doctorado en ingeniería de software o gestión tecnológica, con el fin de consolidar mis conocimientos y fortalecer mis capacidades como investigador y líder. Aspiro a construir una familia basada en el amor, la fe y los valores éticos, fomentando en un hogar estable y lleno de propósitos.</p>
+            </div>
+        </section>
+
+        <!-- FRUTOS Section -->
+        <section class="section-card frutos-section" id="frutos" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h2 class="section-title">FRUTOS: El Impacto y Legado</h2>
+            </div>
+            <div class="section-content">
+                <p>Mi meta es consolidar mi empresa de desarrollo de software como una de las más destacadas a nivel local y nacional, reconocida por su innovación, calidad y compromiso social. Deseo dejar un legado profesional y personal a mis hijos, cumpliendo cada meta de la mano de Dios y honrando a mis padres por la educación y los valores que me transmitieron.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Final Reflection -->
+    <section class="reflection-section" id="reflexion">
+        <div class="container">
+            <div class="reflection-content" data-aos="fade-up" data-aos-duration="1000">
+                <h2>Reflexión Final</h2>
+                <p>Mi proyecto de vida representa el camino que he decidido construir con esfuerzo, fe y compromiso. Cada meta que me propongo refleja mi deseo de superarme, aprender y dejar una huella positiva en mi entorno. Entiendo que el éxito no solo depende del conocimiento técnico, sino también de los valores, la constancia y la capacidad de mantenerme fiel a mis principios.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Proyecto de Vida - Bleider José Acuña Lerma</p>
+        </div>
+    </footer>
+
+    <!-- Popup Container -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-container" id="popup-container">
+            <button class="popup-close" id="popup-close">✕</button>
+            <h3 class="popup-title" id="popup-title"></h3>
+            <div class="popup-content" id="popup-content"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Cerrar el menú móvil si está abierto
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                }
+            });
+        });
+
+        // Popup functionality
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupContainer = document.getElementById('popup-container');
+        const popupTitle = document.getElementById('popup-title');
+        const popupContent = document.getElementById('popup-content');
+        const popupClose = document.getElementById('popup-close');
+        
+        // Contenido para cada sección
+        const content = {
+            raices: {
+                title: '<i class="fas fa-seedling"></i> RAÍCES: Los Fundamentos',
+                content: `
+                    <p>Mi vida se fundamenta en los valores inculcados por mis padres. El respeto, la honestidad y la fe en Dios. Estos principios guían mis decisiones personales y profesionales, recordándome que la integridad y el compromiso son esenciales para alcanzar el éxito en cualquier circunstancia.</p>
+                `
+            },
+            tronco: {
+                title: '<i class="fas fa-tree"></i> TRONCO: La Estructura de mi Vida',
+                content: `
+                    <p>Mi propósito es desarrollarme integralmente como persona y profesional, avanzando en mi formación en ingeniería de software para contribuir a la innovación tecnológica. Aspiro a brindar a mi familia una vida basada en valores, educación y bienestar, y a enseñar a mi hijo que con disciplina, fe y perseverancia, cualquier meta es alcanzable.</p>
+                `
+            },
+            ramas: {
+                title: '<i class="fas fa-code-branch"></i> RAMAS: Las Áreas de Desarrollo',
+                content: `
+                    <p>En el corto plazo, deseo culminar exitosamente mis estudios universitarios y poder realizar una especialización en desarrollo de software o ciberseguridad. Mi objetivo es crear mi propia empresa de programación y soluciones tecnológicas, generando empleo y aportando al crecimiento de mi comunidad. También busco mantener un equilibrio entre mi desarrollo profesional y mi bienestar físico, emocional y espiritual.</p>
+                `
+            },
+            hojas: {
+                title: '<i class="fas fa-leaf"></i> HOJAS: Logros y Resultados',
+                content: `
+                    <p>A largo plazo, quiero continuar mi formación académica mediante un doctorado en ingeniería de software o gestión tecnológica, con el fin de consolidar mis conocimientos y fortalecer mis capacidades como investigador y líder. Aspiro a construir una familia basada en el amor, la fe y los valores éticos, fomentando en un hogar estable y lleno de propósitos.</p>
+                `
+            },
+            frutos: {
+                title: '<i class="fas fa-apple-alt"></i> FRUTOS: El Impacto y Legado',
+                content: `
+                    <p>Mi meta es consolidar mi empresa de desarrollo de software como una de las más destacadas a nivel local y nacional, reconocida por su innovación, calidad y compromiso social. Deseo dejar un legado profesional y personal a mis hijos, cumpliendo cada meta de la mano de Dios y honrando a mis padres por la educación y los valores que me transmitieron.</p>
+                `
+            }
+        };
+        
+        // Función para abrir el popup
+        function openPopup(partName) {
+            // Establecer el título y contenido
+            popupTitle.innerHTML = content[partName].title;
+            popupContent.innerHTML = content[partName].content;
+            
+            // Agregar clase específica para estilos
+            popupContainer.className = 'popup-container popup-' + partName;
+            
+            // Mostrar el popup
+            popupOverlay.classList.add('active');
+            
+            // Prevenir scroll en el body
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Función para cerrar el popup
+        function closePopup() {
+            popupOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Event listeners para los botones del árbol
+        document.querySelectorAll('.tree-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const partName = this.getAttribute('data-part');
+                
+                // Remover clase active de todos los botones
+                document.querySelectorAll('.tree-button').forEach(btn => btn.classList.remove('active'));
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                // Abrir el popup
+                openPopup(partName);
+            });
+        });
+        
+        // Cerrar popup al hacer clic en el botón de cerrar
+        popupClose.addEventListener('click', closePopup);
+        
+        // Cerrar popup al hacer clic fuera del contenedor
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === popupOverlay) {
+                closePopup();
+            }
+        });
+        
+        // Cerrar popup con la tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+                closePopup();
+            }
+        });
+
+        // Add fade-in animation to elements as they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
